@@ -133,9 +133,6 @@ autonomous_ground_delivery_vehicle/
 │   ├── app_destination.jpg
 │   ├── app_map.jpg
 │   └── project_demo.mp4
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   └── PULL_REQUEST_TEMPLATE.md
 ├── .gitignore
 ├── CONTRIBUTING.md
 └── LICENSE
