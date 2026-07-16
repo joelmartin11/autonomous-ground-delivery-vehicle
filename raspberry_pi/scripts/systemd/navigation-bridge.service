@@ -1,0 +1,15 @@
+[Unit]
+Description=AGDV Navigation Bridge (OSRM <-> ESP32)
+After=network.target osrm-routed.service
+Requires=osrm-routed.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/autonomous_ground_delivery_vehicle/raspberry_pi/navigation_bridge
+ExecStart=/home/pi/autonomous_ground_delivery_vehicle/raspberry_pi/navigation_bridge/venv/bin/gunicorn --bind 0.0.0.0:5001 --workers 2 --timeout 30 app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

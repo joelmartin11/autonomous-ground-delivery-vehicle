@@ -1,0 +1,32 @@
+# ---- Python (Raspberry Pi navigation bridge) ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+raspberry_pi/navigation_bridge/venv/
+*.log
+
+# ---- OSRM generated map/graph files (regenerate via prepare_map.sh) ----
+raspberry_pi/osrm_engine/maps/
+*.osrm
+*.osrm.*
+*.osm.pbf
+
+# ---- Arduino / PlatformIO build artifacts ----
+esp32_firmware/build/
+esp32_firmware/.pio/
+*.hex
+*.bin
+*.elf
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# ---- Secrets ----
+*.env
+secrets.yaml

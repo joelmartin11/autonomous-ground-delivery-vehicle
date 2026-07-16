@@ -1,0 +1,15 @@
+[Unit]
+Description=OSRM Offline Routing Engine (AGDV)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Environment=OSRM_BACKEND_DIR=/home/pi/osrm-backend
+WorkingDirectory=/home/pi/osrm-backend
+ExecStart=/home/pi/osrm-backend/build/osrm-routed --algorithm mld /home/pi/autonomous_ground_delivery_vehicle/raspberry_pi/osrm_engine/maps/map.osrm
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

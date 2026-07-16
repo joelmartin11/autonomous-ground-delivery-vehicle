@@ -1,0 +1,91 @@
+# -----------------------------------------------------------------------
+# system_config.yaml
+# Reference configuration for the Autonomous Ground Delivery Vehicle.
+# This file documents the values actually used across the ESP32 firmware
+# and Raspberry Pi services. It is not auto-loaded by the firmware (the
+# ESP32 sketch hardcodes these as C++ constants) but mirrors them here so
+# the whole system's parameters are visible and versioned in one place.
+# -----------------------------------------------------------------------
+
+system:
+  name: "Autonomous Ground Delivery Vehicle"
+  version: "1.0"
+
+network:
+  communication: "GSM + WiFi"
+  hotspot_name: "HOMEAUTO"
+  hotspot_password: "1234567890"
+  pi_hostname: "pi.local"
+  rover_hostname: "rover.local"
+  pi_server_endpoint: "http://pi.local:5001/update"
+
+navigation:
+  method: "GPS + Compass"
+  waypoint_navigation: true
+  heading_tolerance_deg: 8
+  turn_threshold_deg: 30
+  fused_heading_weights:
+    gyro: 0.98
+    compass: 0.02
+
+routing:
+  engine: "OSRM (local)"
+  algorithm: "MLD"
+  map_region: "Tamil Nadu"
+  osrm_port: 5000
+  bridge_port: 5001
+  waypoint_generation: true
+
+sensors:
+  ultrasonic:
+    model: "HC-SR04"
+    range_cm: [2, 400]
+    obstacle_threshold_cm: 25
+    signal_frequency_khz: 40
+    measurement_cycle_ms: 50
+  camera:
+    model: "Raspberry Pi Camera v2"
+    interface: "CSI"
+    processing_delay_ms: [30, 100]
+  imu:
+    model: "MPU6050"
+    interface: "I2C"
+  compass:
+    model: "HMC5883L"
+    interface: "I2C"
+  gps:
+    model: "Ublox NEO-M8N"
+    interface: "UART"
+    accuracy_m: [1, 2]
+
+control:
+  drive_type: "4-wheel tank steer (differential drive)"
+  motor_driver: "TB6612FNG"
+  speed_range_pwm: [120, 255]
+  default_speed_pwm: 180
+
+communication:
+  gsm_module: "SIM800L"
+  wifi_enabled: true
+  pi_sync_interval_ms: 5000
+  sms_commands: ["STATUS", "LOC", "CAL", "SETNORTH", "STOP", "GO<lat>,<lon>"]
+
+power:
+  battery: "2500mAh 60C LiPo"
+  regulator: "XL4015E1"
+
+hardware_pins_esp32:
+  motor_a_pwm: 25
+  motor_a_in1: 26
+  motor_a_in2: 27
+  motor_b_pwm: 14
+  motor_b_in1: 12
+  motor_b_in2: 13
+  motor_standby: 33
+  ultrasonic_trig: 4
+  ultrasonic_echo: 5
+  gps_rx: 34
+  sim800_rx: 16
+  sim800_tx: 17
+  i2c_sda: 21
+  i2c_scl: 22
